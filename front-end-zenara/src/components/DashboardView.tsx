@@ -84,7 +84,10 @@ export function DashboardView({
 
   const pieData = summary.categories.filter((c) => c.amount > 0);
   const { rule_50_30_20: rule } = summary;
-  const healthScore = Math.min(100, Math.max(25, Math.round(50 + summary.savings_rate_pct)));
+  const hasData = summary.income_count > 0 || summary.expense_count > 0;
+  const healthScore = hasData
+    ? Math.min(100, Math.max(25, Math.round(50 + summary.savings_rate_pct)))
+    : null;
 
   return (
     <div className="bento-stack">
@@ -339,16 +342,26 @@ export function DashboardView({
           </div>
 
           <div className="bento-ai-score-row">
-            <span className="bento-ai-score">{healthScore}/100</span>
+            <span className="bento-ai-score">
+              {healthScore !== null ? `${healthScore}/100` : '—/100'}
+            </span>
             <span className="bento-ai-status">
-              {healthScore >= 75 ? 'Healthy' : healthScore >= 50 ? 'Fair' : 'Needs Focus'}
+              {healthScore === null
+                ? 'No Data'
+                : healthScore >= 75
+                  ? 'Healthy'
+                  : healthScore >= 50
+                    ? 'Fair'
+                    : 'Needs Focus'}
             </span>
           </div>
 
           <p className="bento-ai-desc">
             {aiResult
               ? aiResult.summary
-              : `Savings rate is ${summary.savings_rate_pct}% this month. Click Run Health Check to get 3 personalised AI recommendations using your real numbers.`}
+              : !hasData
+                ? 'Add your first income or expense entry this month to calculate your financial health score.'
+                : `Savings rate is ${summary.savings_rate_pct}% this month. Click Run Health Check to get 3 personalised AI recommendations using your real numbers.`}
           </p>
 
           {aiResult && (
