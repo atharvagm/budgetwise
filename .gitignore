@@ -1,0 +1,24 @@
+# Environment / secrets
+.env
+backend-zenara/.env
+front-end-zenara/.env
+
+# Python
+venv/
+backend-zenara/venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# SQLite local DB
+*.db
+*.sqlite3
+
+# Node / Frontend build
+node_modules/
+front-end-zenara/node_modules/
+front-end-zenara/dist/
+
+# Misc
+.DS_Store
+Thumbs.db
