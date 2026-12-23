@@ -15,6 +15,11 @@ settings = get_settings()
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(bind=engine)
+    try:
+        from seed_demo import seed_if_empty
+        seed_if_empty()
+    except Exception:
+        pass
     yield
 
 
