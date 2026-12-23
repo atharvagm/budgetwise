@@ -1,0 +1,15 @@
+{
+  "installCommand": "cd front-end-zenara && npm install",
+  "buildCommand": "cd front-end-zenara && npm run build",
+  "outputDirectory": "front-end-zenara/dist",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://budgetwise-api-uthu.onrender.com/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
